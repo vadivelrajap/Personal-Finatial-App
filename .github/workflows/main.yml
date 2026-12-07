@@ -1,13 +1,27 @@
-- name: Android APK builder
+- name: Android Release APK
   # You may pin to the exact commit or the version.
-  # uses: kevingopalan/action_android_build@48f8ff1d1aeb7cbe91406123fe25b7ff32bef57f
-  uses: kevingopalan/action_android_build@v1
+  # uses: Mattschoe/action-release-apk@cf7cc623f1a142ae729fecfa9c6db0f6192eeaa8
+  uses: Mattschoe/action-release-apk@v1
   with:
-    # Github secret token to allow automated publishing of APK to release.
-    GITHUB_TOKEN: # optional
-    # CI token
-    CI_TOKEN: # optional
-    # App Name
-    APP_NAME: # optional
-    # Package Type
-    TYPEPACKAGE: # optional
+    # Folder containing the Gradle project (the one with gradlew), relative to the repo root. Leave empty to auto-detect: the repo root is used if it has gradlew, otherwise the action searches subfolders and uses the single match. All other path inputs are relative to this folder.
+    working-directory: # optional, default is 
+    # JDK version to build with.
+    java-version: # optional, default is 21
+    # Gradle task that produces the release APK.
+    gradle-task: # optional, default is assembleRelease
+    # Path or glob of the APK(s) to attach, relative to the Gradle project folder. Leave empty to find the single APK under any module's build/outputs/apk/release/.
+    apk-path: # optional, default is 
+    # Where to write the decoded keystore, relative to the Gradle project folder (must match build.gradle.kts).
+    keystore-path: # optional, default is app/keystore.jks
+    # Optional extra Gradle task to generate docs (e.g. dokkaGenerate).
+    docs-task: # optional, default is 
+    # Optional directory, relative to the Gradle project folder, to zip into documentation.zip and attach.
+    docs-dir: # optional, default is 
+    # Base64-encoded release keystore. Omit to build unsigned.
+    keystore-base64: # optional, default is 
+    # Keystore password.
+    keystore-password: # optional, default is 
+    # Key alias.
+    key-alias: # optional, default is 
+    # Key password.
+    key-password: # optional, default is 
